@@ -20,12 +20,12 @@ The placeholder has been replaced with a polished community-first narrative:
 - Utility
 - Ecosystem
 - Four-act roadmap
-- Mint section for 10,000 CLOWN APES
+- Mint section for 1,111 CLOWN APES
 - Uses "Ticket Fee" rather than "Mint Price"
 
 ### Applications
 The forms now submit directly to Supabase:
-- Join The Carcus
+- Join The Circus
   - X username
   - EVM address
   - Comment link
@@ -163,7 +163,8 @@ clown-apes-circus-site-v3/
 - netlify.toml
 - README.md
 - supabase/schema.sql
-- assets/carcus-intro.mp4
+- assets/circus-intro.mp4 (corrected intro; incorrect end card removed)
+- assets/carcus-intro.mp4 (original video retained as backup)
 - assets/clown-ape-circus-logo.png
 - assets/arc-mark.png
 
@@ -232,7 +233,7 @@ The easiest first deployment is Netlify:
 3. Netlify gives you a live `*.netlify.app` URL.
 4. Test:
    - intro video
-   - Join The Carcus form
+   - Join The Circus form
    - Collab form
    - proof upload
    - Ringmaster login

@@ -1,4 +1,4 @@
-const cfg = window.CARCUS_CONFIG || {};
+const cfg = window.CIRCUS_CONFIG || {};
 const hasConfig = cfg.SUPABASE_URL && cfg.SUPABASE_PUBLISHABLE_KEY &&
   !cfg.SUPABASE_URL.includes("YOUR-PROJECT") && !cfg.SUPABASE_PUBLISHABLE_KEY.includes("YOUR_");
 const db = hasConfig && window.supabase ? window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_PUBLISHABLE_KEY) : null;
