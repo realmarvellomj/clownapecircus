@@ -1,0 +1,68 @@
+name: Audit and prepare corrected Circus intro video
+
+on:
+  push:
+    branches:
+      - video-audit-1111
+
+permissions:
+  contents: write
+
+jobs:
+  inspect-video:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install video and OCR tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg tesseract-ocr imagemagick
+
+      - name: Audit original video
+        run: |
+          mkdir -p audit/original-frames
+          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height -of default=noprint_wrappers=1 assets/carcus-intro.mp4 | tee audit/original-video-info.txt
+          ffmpeg -hide_banner -loglevel error -i assets/carcus-intro.mp4 -vf "fps=2,scale=720:-1" audit/original-frames/frame-%03d.png
+          for frame in audit/original-frames/*.png; do
+            echo "===== $frame =====" >> audit/original-ocr.txt
+            tesseract "$frame" stdout 2>/dev/null >> audit/original-ocr.txt || true
+            echo >> audit/original-ocr.txt
+          done
+          montage audit/original-frames/*.png -thumbnail 320x180 -tile 3x -geometry +8+8 audit/original-contact-sheet.jpg
+
+      - name: Trim off the incorrect end card
+        run: |
+          ffmpeg -hide_banner -loglevel error -i assets/carcus-intro.mp4 -t 3.2 -map 0:v:0 -map '0:a?' -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart assets/circus-intro.mp4
+          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height -of default=noprint_wrappers=1 assets/circus-intro.mp4 | tee audit/corrected-video-info.txt
+
+      - name: OCR and render corrected video frames
+        run: |
+          mkdir -p audit/corrected-frames
+          ffmpeg -hide_banner -loglevel error -i assets/circus-intro.mp4 -vf "fps=2,scale=720:-1" audit/corrected-frames/frame-%03d.png
+          for frame in audit/corrected-frames/*.png; do
+            echo "===== $frame =====" >> audit/corrected-ocr.txt
+            tesseract "$frame" stdout 2>/dev/null >> audit/corrected-ocr.txt || true
+            echo >> audit/corrected-ocr.txt
+          done
+          montage audit/corrected-frames/*.png -thumbnail 320x180 -tile 3x -geometry +8+8 audit/corrected-contact-sheet.jpg
+          echo "--- Corrected video OCR ---"
+          cat audit/corrected-ocr.txt
+
+      - name: Upload video inspection artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: clownapecircus-corrected-intro-audit
+          path: audit/
+          if-no-files-found: error
+          retention-days: 3
+
+      - name: Commit corrected intro video to the audit branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/circus-intro.mp4
+          git commit -m "Add corrected Circus intro video without old end card"
+          git push
