@@ -163,7 +163,8 @@ clown-apes-circus-site-v3/
 - netlify.toml
 - README.md
 - supabase/schema.sql
-- assets/carcus-intro.mp4
+- assets/circus-intro.mp4 (corrected intro; incorrect end card removed)
+- assets/carcus-intro.mp4 (original video retained as backup)
 - assets/clown-ape-circus-logo.png
 - assets/arc-mark.png
 
