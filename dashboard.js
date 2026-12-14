@@ -1,4 +1,4 @@
-const cfg=window.CARCUS_CONFIG||{};
+const cfg=window.CIRCUS_CONFIG||{};
 const db=(cfg.SUPABASE_URL&&!cfg.SUPABASE_URL.includes("YOUR-PROJECT"))?supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_PUBLISHABLE_KEY):null;
 const authBox=document.getElementById("authBox"),appArea=document.getElementById("appArea"),email=document.getElementById("email"),password=document.getElementById("password"),loginStatus=document.getElementById("loginStatus"),list=document.getElementById("applicationList"),adminEmail=document.getElementById("adminEmail");
 let applications=[],filter="all",whitelistEntries=[];
