@@ -1,0 +1,44 @@
+name: Audit Clown Ape Circus intro video
+
+on:
+  push:
+    branches:
+      - video-audit-1111
+
+permissions:
+  contents: read
+
+jobs:
+  inspect-video:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install video and OCR tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg tesseract-ocr imagemagick
+
+      - name: Extract frames and OCR visible text
+        run: |
+          mkdir -p audit/frames
+          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height -of default=noprint_wrappers=1 assets/carcus-intro.mp4 | tee audit/video-info.txt
+          ffmpeg -hide_banner -loglevel error -i assets/carcus-intro.mp4 -vf "fps=2,scale=720:-1" audit/frames/frame-%03d.png
+          for frame in audit/frames/*.png; do
+            echo "===== $frame =====" >> audit/ocr.txt
+            tesseract "$frame" stdout 2>/dev/null >> audit/ocr.txt || true
+            echo >> audit/ocr.txt
+          done
+          if ls audit/frames/*.png >/dev/null 2>&1; then
+            montage audit/frames/*.png -thumbnail 320x180 -tile 3x -geometry +8+8 audit/contact-sheet.jpg
+          fi
+          cat audit/ocr.txt
+
+      - name: Upload inspection artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: clownapecircus-intro-video-audit
+          path: audit/
+          if-no-files-found: error
+          retention-days: 3
