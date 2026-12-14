@@ -2,6 +2,12 @@
 
 This version is designed to be deployable as a static frontend on Netlify with **Supabase as the real application backend**.
 
+## Launch network
+
+The planned launch network is **BNB Chain** (BNB Smart Chain).
+
+The homepage chain field is informational only. This repository currently contains no wallet-network switcher, RPC endpoint, NFT contract address, or mint transaction flow. Configure those against the actual BNB deployment before enabling minting. The whitelist checker accepts standard EVM wallet addresses and does not itself connect to a chain.
+
 ## What changed
 
 ### Cinematic opening
@@ -166,7 +172,7 @@ clown-apes-circus-site-v3/
 - assets/circus-intro.mp4 (corrected intro; incorrect end card removed)
 - assets/carcus-intro.mp4 (original video retained as backup)
 - assets/clown-ape-circus-logo.png
-- assets/arc-mark.png
+- assets/arc-mark.png (legacy asset retained as backup; not displayed on the BNB Chain site)
 
 
 ### Cinematic continuity detail
