@@ -1,4 +1,4 @@
-name: Audit Clown Ape Circus intro video
+name: Audit and prepare corrected Circus intro video
 
 on:
   push:
@@ -6,10 +6,11 @@ on:
       - video-audit-1111
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   inspect-video:
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -20,25 +21,40 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg tesseract-ocr imagemagick
 
-      - name: Extract frames and OCR visible text
+      - name: Audit original video
         run: |
-          mkdir -p audit/frames
-          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height -of default=noprint_wrappers=1 assets/carcus-intro.mp4 | tee audit/video-info.txt
-          ffmpeg -hide_banner -loglevel error -i assets/carcus-intro.mp4 -vf "fps=2,scale=720:-1" audit/frames/frame-%03d.png
-          for frame in audit/frames/*.png; do
-            echo "===== $frame =====" >> audit/ocr.txt
-            tesseract "$frame" stdout 2>/dev/null >> audit/ocr.txt || true
-            echo >> audit/ocr.txt
+          mkdir -p audit/original-frames
+          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height -of default=noprint_wrappers=1 assets/carcus-intro.mp4 | tee audit/original-video-info.txt
+          ffmpeg -hide_banner -loglevel error -i assets/carcus-intro.mp4 -vf "fps=2,scale=720:-1" audit/original-frames/frame-%03d.png
+          for frame in audit/original-frames/*.png; do
+            echo "===== $frame =====" >> audit/original-ocr.txt
+            tesseract "$frame" stdout 2>/dev/null >> audit/original-ocr.txt || true
+            echo >> audit/original-ocr.txt
           done
-          if ls audit/frames/*.png >/dev/null 2>&1; then
-            montage audit/frames/*.png -thumbnail 320x180 -tile 3x -geometry +8+8 audit/contact-sheet.jpg
-          fi
-          cat audit/ocr.txt
+          montage audit/original-frames/*.png -thumbnail 320x180 -tile 3x -geometry +8+8 audit/original-contact-sheet.jpg
 
-      - name: Upload inspection artifact
+      - name: Trim off the incorrect end card
+        run: |
+          ffmpeg -hide_banner -loglevel error -i assets/carcus-intro.mp4 -t 3.2 -map 0:v:0 -map '0:a?' -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart assets/circus-intro.mp4
+          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height -of default=noprint_wrappers=1 assets/circus-intro.mp4 | tee audit/corrected-video-info.txt
+
+      - name: OCR and render corrected video frames
+        run: |
+          mkdir -p audit/corrected-frames
+          ffmpeg -hide_banner -loglevel error -i assets/circus-intro.mp4 -vf "fps=2,scale=720:-1" audit/corrected-frames/frame-%03d.png
+          for frame in audit/corrected-frames/*.png; do
+            echo "===== $frame =====" >> audit/corrected-ocr.txt
+            tesseract "$frame" stdout 2>/dev/null >> audit/corrected-ocr.txt || true
+            echo >> audit/corrected-ocr.txt
+          done
+          montage audit/corrected-frames/*.png -thumbnail 320x180 -tile 3x -geometry +8+8 audit/corrected-contact-sheet.jpg
+          echo "--- Corrected video OCR ---"
+          cat audit/corrected-ocr.txt
+
+      - name: Upload video inspection artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: clownapecircus-intro-video-audit
+          name: clownapecircus-corrected-intro-audit
           path: audit/
           if-no-files-found: error
           retention-days: 3
