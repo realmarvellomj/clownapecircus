@@ -278,7 +278,7 @@ Run the **WHITELIST MANAGEMENT** SQL block appended to `supabase/schema.sql` in 
 2. Ringmaster reviews and approves the application.
 3. Ringmaster can use **Add Wallet To Whitelist** directly from the approved applicant review, or add the wallet in Whitelist Management.
 4. Applicant enters the same EVM wallet in the public checker.
-5. If active, the site shows **YOU'RE IN!** and an X button prefilled with: `Hi, I have just been accepted to join the circus, @ClownApeCircus`
+5. If active, the site shows **YOU'RE IN!** and an X button prefilled with: `Hi, I have just been accepted to join the circus, @clownedapecc`
 6. Revoking an entry immediately makes the public checker return not-whitelisted.
 
 The public checker never receives the whitelist table or its wallet list; it only receives a boolean result for the wallet being checked.
