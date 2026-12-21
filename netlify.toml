@@ -13,3 +13,8 @@
   from = "/ringmaster"
   to = "/dashboard.html"
   status = 200
+
+[[redirects]]
+  from = "/whitepaper"
+  to = "/whitepaper.html"
+  status = 200
