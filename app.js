@@ -118,7 +118,7 @@ async function submitApplication(type,form,statusEl){
     status(statusEl,"Application received. Welcome to the queue.","success");
     form.reset();
     if(type==="join"){
-      const shareText="Just applied to join the Circus! I bet it\u2019ll be FUN! 🎪🤡\\n\\n@clownedapecc @friend1 @friend2\\n\\nYou guys won\u2019t want to miss out on this fun! 👀🔥\\n\\nApply too: https://clownapecircus.xyz/\\n\\n#ClownApeCircus #BNBChain";
+      const shareText="Just applied to join the Circus! I bet it\u2019ll be FUN! 🎪🤡\n\n@clownedapecc @friend1 @friend2\n\nYou guys won\u2019t want to miss out on this fun! 👀🔥\n\nApply too: https://clownapecircus.xyz/\n\n#ClownApeCircus #BNBChain";
       const shareLink="https://twitter.com/intent/tweet?text="+encodeURIComponent(shareText);
       const shareBtn=document.getElementById("shareTicket");
       if(shareBtn) shareBtn.href=shareLink;
