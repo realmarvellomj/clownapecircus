@@ -154,9 +154,9 @@ if(whitelistForm){
       const wallet=normalizeWallet(new FormData(whitelistForm).get('wallet_address'));
       const found=await checkWhitelist(wallet);
       if(found===true || found?.status==='whitelisted'){
-        const shareText='Hi, I have just been accepted to join the circus, @ClownApeCircus';
+        const shareText='Hi, I have just been accepted to join the circus, @clownedapecc';
         const shareLink='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText);
-        result.innerHTML=`<div class="whitelist-success"><span class="kicker">TICKET CONFIRMED</span><h3>YOU'RE IN!</h3><p>The Ringmaster has whitelisted this wallet.</p><code>${wallet}</code><a class="btn btn-primary" href="${shareLink}" target="_blank" rel="noopener">𝕏 Post Your Acceptance On X →</a><small>Let the Circus know: “Hi, I have just been accepted to join the circus, @ClownApeCircus”</small></div>`;
+        result.innerHTML=`<div class="whitelist-success"><span class="kicker">TICKET CONFIRMED</span><h3>YOU'RE IN!</h3><p>The Ringmaster has whitelisted this wallet.</p><code>${wallet}</code><a class="btn btn-primary" href="${shareLink}" target="_blank" rel="noopener">𝕏 Post Your Acceptance On X →</a><small>Let the Circus know: “Hi, I have just been accepted to join the circus, @clownedapecc”</small></div>`;
         result.hidden=false; status(statusEl,'Whitelist confirmed. Welcome to the Circus.','success');
       }else{
         result.innerHTML='<div class="whitelist-pending"><span class="kicker">NOT FOUND</span><h3>NOT ON THE LIST YET.</h3><p>This wallet is not currently marked as whitelisted. Make sure you are checking the same wallet you submitted with your application.</p></div>';
