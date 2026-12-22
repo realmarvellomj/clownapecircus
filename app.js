@@ -100,9 +100,6 @@ async function submitApplication(type,form,statusEl){
   try{
     const session=await ensureAnonymousSession();
     const values=formDataObject(form);
-    if(type==="join" && !isValidXStatusUrl(values.quote_tweet_link)){
-      throw new Error("Quote Tweet Link must be a valid X/Twitter status URL (for example: https://x.com/ClownApeCircus/status/2097299125070966944?s=20).");
-    }
     let proofPath=null;
     const proof=form.querySelector('input[name="proof"]')?.files?.[0];
     if(proof){
